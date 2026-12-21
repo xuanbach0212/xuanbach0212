@@ -1,28 +1,61 @@
-"""Rewrite the "Recent updates" and "TIL" columns."""
-import json, pathlib, re, urllib.request
+"""Rewrite the "Recent releases", "On my blog" and "TIL" columns."""
+import json, os, pathlib, re, urllib.request
 
 USER = "xuanbach0212"
-path = pathlib.Path(__file__).parent / "README.md"
-url = f"https://api.github.com/users/{USER}/repos?type=owner&sort=pushed&per_page=30"
-with urllib.request.urlopen(url, timeout=30) as response:
-    repos = json.load(response)
-picked = [r for r in repos if not r["fork"] and not r["private"] and r["name"] != USER][:5]
-chunk = "\n\n".join(f"[{r['name']}]({r['html_url']}) - {r['pushed_at'][:10]}" for r in picked)
-if chunk:
-    text = path.read_text(encoding="utf-8")
-    new = re.sub(r"(<!-- recent starts -->\n).*?(\n<!-- recent ends -->)",
-                 lambda m: m[1] + chunk + m[2], text, flags=re.DOTALL)
-    path.write_text(new, encoding="utf-8")
+ROOT = pathlib.Path(__file__).parent
+README = ROOT / "README.md"
 
-# TIL notes are files named til/YYYY-MM-DD-topic.md whose first line is "# Title".
-notes = sorted((path.parent / "til").glob("????-??-??-*.md"), reverse=True)[:5]
-entries = []
-for note in notes:
-    lines = note.read_text(encoding="utf-8").strip().splitlines()
-    title = lines[0].lstrip("# ").strip() if lines else note.stem[11:]
-    entries.append(f"[{title}](til/{note.name}) - {note.name[:10]}")
-if entries:
-    text = path.read_text(encoding="utf-8")
-    new = re.sub(r"(<!-- til starts -->\n).*?(\n<!-- til ends -->)",
-                 lambda m: m[1] + "\n\n".join(entries) + m[2], text, flags=re.DOTALL)
-    path.write_text(new, encoding="utf-8")
+
+def api(url):
+    headers = {"Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def version_key(tag):
+    return [int(n) for n in re.findall(r"\d+", tag["name"])]
+
+
+def releases():
+    found = []
+    base = "https://api.github.com"
+    for repo in api(f"{base}/users/{USER}/repos?type=owner&per_page=100"):
+        if repo["fork"] or repo["private"] or repo["name"] == USER:
+            continue
+        name, path = repo["name"], f"{base}/repos/{USER}/{repo['name']}"
+        published = [r for r in api(path + "/releases?per_page=5") if not r["draft"]]
+        for r in published:
+            found.append((r["published_at"][:10], f"{name} {r['tag_name']}", r["html_url"]))
+        if not published:  # no GitHub releases, so show the highest tag
+            tags = api(path + "/tags?per_page=100")
+            if tags:
+                tag = max(tags, key=version_key)
+                date = api(tag["commit"]["url"])["commit"]["committer"]["date"][:10]
+                found.append((date, f"{name} {tag['name']}", f"{repo['html_url']}/tree/{tag['name']}"))
+    return [f"[{title}]({url}) - {date}" for date, title, url in sorted(found, reverse=True)[:5]]
+
+
+def notes(folder):
+    """Files named <folder>/YYYY-MM-DD-topic.md whose first line is "# Title"."""
+    entries = []
+    for note in sorted((ROOT / folder).glob("????-??-??-*.md"), reverse=True)[:5]:
+        lines = note.read_text(encoding="utf-8").strip().splitlines()
+        title = lines[0].lstrip("# ").strip() if lines else note.stem[11:]
+        entries.append(f"[{title}]({folder}/{note.name}) - {note.name[:10]}")
+    return entries
+
+
+def replace(text, key, entries):
+    if not entries:
+        return text
+    return re.sub(rf"(<!-- {key} starts -->\n).*?(\n<!-- {key} ends -->)",
+                  lambda m: m[1] + "\n\n".join(entries) + m[2], text, flags=re.DOTALL)
+
+
+text = README.read_text(encoding="utf-8")
+for key, entries in (("releases", releases()), ("blog", notes("blog")), ("til", notes("til"))):
+    text = replace(text, key, entries)
+README.write_text(text, encoding="utf-8")

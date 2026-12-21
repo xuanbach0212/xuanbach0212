@@ -2,27 +2,21 @@ Backend developer working on scalable distributed systems and microservices with
 
 <table><tr><td valign="top" width="33%">
 
-### Recent updates
-<!-- recent starts -->
-[dotfiles](https://github.com/xuanbach0212/dotfiles) - 2026-12-10
+### Recent releases
+<!-- releases starts -->
+[somnia-agent-kit v3.0.9](https://github.com/xuanbach0212/somnia-agent-kit/tree/v3.0.9) - 2025-10-23
+<!-- releases ends -->
 
-[leetcode](https://github.com/xuanbach0212/leetcode) - 2026-11-06
-
-[k8s-lab](https://github.com/xuanbach0212/k8s-lab) - 2026-10-26
-
-[sosolens](https://github.com/xuanbach0212/sosolens) - 2026-06-08
-
-[codeforces](https://github.com/xuanbach0212/codeforces) - 2026-04-21
-<!-- recent ends -->
+[More releases](https://github.com/xuanbach0212/somnia-agent-kit/tags)
 
 </td><td valign="top" width="34%">
 
-### Projects
-[Somnia Agent Kit](https://github.com/xuanbach0212/somnia-agent-kit) - SDK for AI agents on Somnia
+### On my blog
+<!-- blog starts -->
+First post coming soon.
+<!-- blog ends -->
 
-[SoSoLens](https://github.com/xuanbach0212/sosolens) - crypto signals with AI explanations
-
-[Media Provably Authentic](https://github.com/xuanbach0212/media-provably-authentic) - image and video verification
+[More posts](blog)
 
 </td><td valign="top" width="33%">
 
@@ -31,6 +25,10 @@ Backend developer working on scalable distributed systems and microservices with
 [Why kubelet has no static Pod manifest](til/2026-12-21-kubelet-static-pod.md) - 2026-12-21
 <!-- til ends -->
 
+[More TIL](til)
+
 </td></tr></table>
+
+**Projects:** [Somnia Agent Kit](https://github.com/xuanbach0212/somnia-agent-kit) · [SoSoLens](https://github.com/xuanbach0212/sosolens) · [Media Provably Authentic](https://github.com/xuanbach0212/media-provably-authentic)
 
 **Practice:** [LeetCode](https://github.com/xuanbach0212/leetcode) · [Codeforces](https://github.com/xuanbach0212/codeforces) · [k8s-lab](https://github.com/xuanbach0212/k8s-lab)

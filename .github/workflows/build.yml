@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["til/**", "build_readme.py"]
+    paths: ["til/**", "blog/**", "build_readme.py"]
   schedule:
     - cron: "23 2 * * *"
 permissions:
@@ -14,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 build_readme.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
