@@ -4,7 +4,15 @@ Backend developer working on scalable distributed systems and microservices with
 
 ### Recent releases
 <!-- releases starts -->
-[somnia-agent-kit v3.0.9](https://github.com/xuanbach0212/somnia-agent-kit/tree/v3.0.9) - 2025-10-23
+[somnia-agent-kit v3.0.11](https://github.com/xuanbach0212/somnia-agent-kit/releases/tag/v3.0.11) - 2025-10-24
+
+[somnia-agent-kit v3.0.9](https://github.com/xuanbach0212/somnia-agent-kit/releases/tag/v3.0.9) - 2025-10-23
+
+[somnia-agent-kit v3.0.8](https://github.com/xuanbach0212/somnia-agent-kit/releases/tag/v3.0.8) - 2025-10-23
+
+[somnia-agent-kit v3.0.10](https://github.com/xuanbach0212/somnia-agent-kit/releases/tag/v3.0.10) - 2025-10-23
+
+[somnia-agent-kit v2.1.0](https://github.com/xuanbach0212/somnia-agent-kit/releases/tag/v2.1.0) - 2025-10-21
 <!-- releases ends -->
 
 [More releases](https://github.com/xuanbach0212/somnia-agent-kit/tags)
