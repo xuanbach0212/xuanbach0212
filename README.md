@@ -26,11 +26,11 @@ Backend developer working on scalable distributed systems and microservices with
 
 </td><td valign="top" width="33%">
 
-### Practice
-[LeetCode](https://github.com/xuanbach0212/leetcode) - solutions in Go, C++ and Python
-
-[Codeforces](https://github.com/xuanbach0212/codeforces) - contest problems in Go
-
-[k8s-lab](https://github.com/xuanbach0212/k8s-lab) - Kubernetes experiments
+### TIL
+<!-- til starts -->
+First note coming soon.
+<!-- til ends -->
 
 </td></tr></table>
+
+**Practice:** [LeetCode](https://github.com/xuanbach0212/leetcode) · [Codeforces](https://github.com/xuanbach0212/codeforces) · [k8s-lab](https://github.com/xuanbach0212/k8s-lab)

@@ -1,6 +1,9 @@
 name: Build README
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["til/**", "build_readme.py"]
   schedule:
     - cron: "23 2 * * *"
 permissions:
