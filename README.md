@@ -28,7 +28,7 @@ Backend developer working on scalable distributed systems and microservices with
 
 ### TIL
 <!-- til starts -->
-First note coming soon.
+[Why kubelet has no static Pod manifest](til/2026-12-21-kubelet-static-pod.md) - 2026-12-21
 <!-- til ends -->
 
 </td></tr></table>
