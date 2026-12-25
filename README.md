@@ -30,6 +30,8 @@ First post coming soon.
 
 ### TIL
 <!-- til starts -->
+[Why a detailed Blender scene lags](til/2026-12-25-blender-triangles.md) - 2026-12-25
+
 [Why kubelet has no static Pod manifest](til/2026-12-21-kubelet-static-pod.md) - 2026-12-21
 <!-- til ends -->
 
